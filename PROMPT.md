@@ -1,8 +1,15 @@
-# The prompt
+# The prompt (generic)
 
 Paste this into a coding assistant with shell access on a computer that is on the same Wi-Fi as
 the TV. Works on **Android TV**, **Google TV** and **Fire TV** (Xiaomi, TCL, Hisense, Sony,
 OnePlus, Realme, Nvidia Shield, Fire TV Stick, etc.). Not on Samsung Tizen or LG webOS.
+
+**Pick the right prompt to avoid Amazon vs Google confusion:**
+
+| Device | Use |
+|--------|-----|
+| Google TV / Android TV (MECOOL, TCL, Shield, …) | **[`PROMPT-google-tv.md`](PROMPT-google-tv.md)** — set-home + disable stock Google HOME; no Fire redirect |
+| Fire TV / Fire Stick | This file (`PROMPT.md`) — keep `com.amazon.tv.launcher`; HomeRedirectService |
 
 If you cloned this repo, say so: reuse `tools/` and `launcher/` instead of rewriting them. Edit
 `launcher/app/src/main/res/values/config.xml`, generate brand dock icons with

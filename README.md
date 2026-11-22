@@ -34,7 +34,8 @@ Fire-only menus use `HomeRedirectService`.
      options → USB / Network debugging.
    - **Fire TV:** Settings → Device & Software → About → OK on device name ×7 → Developer Options
      → ADB debugging.
-2. Paste [`PROMPT.md`](PROMPT.md) into a coding assistant (or follow the hand commands below).
+2. Paste the right prompt into a coding assistant: [`PROMPT-google-tv.md`](PROMPT-google-tv.md) for
+   Google/Android TV, [`PROMPT.md`](PROMPT.md) for Fire TV (or follow the hand commands below).
 3. Accept “Allow USB debugging?” on the TV when asked. Answer the checklist (apps to keep, dock,
    Assistant / Cast / OTA).
 
@@ -42,7 +43,8 @@ Fire-only menus use `HomeRedirectService`.
 
 | Path | What it is |
 |---|---|
-| [`PROMPT.md`](PROMPT.md) | Brand-neutral prompt for an assistant with shell access. |
+| [`PROMPT.md`](PROMPT.md) | Generic / Fire TV prompt (keep Amazon Home + redirect). |
+| [`PROMPT-google-tv.md`](PROMPT-google-tv.md) | **Google TV / Android TV only** (MECOOL-style; no Fire path). |
 | [`launcher/`](launcher/) | Home screen (`com.gathin.tvhome`). Edit `config.xml`, then `build-and-install.sh`. |
 | [`tools/tv.py`](tools/tv.py) | Pure-Python ADB client (no Google `adb` binary). |
 | [`tools/b64push.py`](tools/b64push.py) | Large APK push as base64 + md5. |
