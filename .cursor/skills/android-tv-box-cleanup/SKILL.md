@@ -47,13 +47,17 @@ Keep unless user opts out: Assistant (`katniss`), Chromecast (`mediashell`), OEM
 
 Prefer **Play Store** when the app exists there. Sideload only what Play lacks.
 
-Typical dock packages used on LEAP:
+**Before every Google TV build:** rewrite `launcher/.../config.xml` `dock_apps`. Never leave
+`com.amazon.*` in the dock (Fire YouTube / Venezía / Amazon Settings) — that makes Home look
+like Fire TV even when `set-home-activity` was correct. Amazon packages → `hidden_apps` only.
 
-- Flujo / YouTube / SmartTube / Play Store / Zeus (browser) / EZVIZ
-- Do **not** put `com.android.tv.settings` in dock if it has no leanback tile — use the top Settings pill
-- SmartTube package: `org.smarttube.stable`
+Typical dock (MECOOL-style):
 
-Greeting string preference when customizing launcher: **Bienvenido**.
+- Flujo / `com.google.android.youtube.tv` / `org.smarttube.stable` / `com.android.vending` /
+  Zeus / EZVIZ
+- Do **not** put leanback-less Settings in dock — use the top Settings pill
+
+Greeting: **Bienvenido**.
 
 ## SmartTube
 

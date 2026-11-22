@@ -1,24 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Launcher configuration. Edit this file, then run launcher/build-and-install.sh.
-  Package names: on the TV run `pm list packages` (tools/tv.py 'pm list packages').
-  Dock/grid order and user hides are also editable on the TV (Menu / hold OK on a tile).
+  DEFAULT = Google TV / Android TV (MECOOL LEAP playbook). NOT Fire TV.
+
+  Before building for a device: rewrite dock_apps to packages that exist there.
+  NEVER put amazon.* in dock_apps (those are Fire stubs; hide them in hidden_apps).
+  Missing apps are skipped. No leanback-less Settings in dock — use top Settings pill.
 -->
 <resources>
 
-    <!-- Starting dock, in this order. After that the dock is edited on the TV (hold OK or press Menu on an app)
-         and saved on the device. Missing apps are skipped. -->
+    <!-- Starting dock (MECOOL-style). Edit per device; order is kept until user reorders on TV. -->
     <string-array name="dock_apps">
-        <item>com.amazon.firetv.youtube</item>
-        <item>com.amazon.venezia</item>
-        <item>com.amazon.tv.settings.v2</item>
+        <item>com.google.android.youtube.tv</item>
+        <item>org.smarttube.stable</item>
+        <item>com.android.vending</item>
+        <item>com.goodtoolapps.zeus</item>
     </string-array>
 
-    <!-- Apps never shown as tiles. User can also hide more from the TV (Menu → Hide from Home). -->
+    <!-- Fire / OEM junk: hide only — never use as home or dock. -->
     <string-array name="hidden_apps">
         <item>com.amazon.tv.launcher</item>
         <item>com.amazon.tv.livetv</item>
-        <item>com.mediatek.opapp</item>
+        <item>com.amazon.venezia</item>
+        <item>com.amazon.firetv.youtube</item>
+        <item>com.amazon.tv.settings.v2</item>
         <item>com.amazon.smarthomemapviewapp</item>
         <item>com.amazon.spiderpork</item>
         <item>com.amazon.bueller.music</item>
@@ -35,10 +39,11 @@
         <item>com.amazon.tv.notificationcenter</item>
         <item>com.amazon.ceviche</item>
         <item>com.amazon.imdb.tv.android.app</item>
+        <item>com.mediatek.opapp</item>
     </string-array>
 
-    <string name="live_tv_package" translatable="false">com.amazon.tv.livetv</string>
+    <!-- Override per OEM Live TV app if needed (e.g. com.tcl.tv). Empty-ish: leave generic. -->
+    <string name="live_tv_package" translatable="false"></string>
 
-    <!-- Tiles per row in the grid, and the most apps the dock can hold. -->
     <integer name="columns">6</integer>
 </resources>
