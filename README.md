@@ -97,14 +97,17 @@ Notes from real boxes:
   during first setup, disabling setupwraith **deletes that network** and drops ADB. Check
   `dumpsys wifi` (`networkCreator` / `cname=`). Prefer forget + rejoin Wi-Fi first so the network
   belongs to `android.uid.system`, then disable setupwraith and re-run `set-home-activity`.
-- Prefer **Play Store** for apps that are there (e.g. browsers). Sideload only what Play cannot
-  provide (SmartTube, Flujo, etc.). SmartTube stable APKs:
-  [smarttubeapp.github.io](https://smarttubeapp.github.io/) / `yuliskov/SmartTube` releases — pick
-  `armeabi-v7a` or `arm64-v8a` to match `getprop ro.product.cpu.abi`, push with `b64push.py`,
-  `pm install -r`.
+- Prefer **Play Store** for apps that are there (e.g. browsers / Zeus). Sideload only what Play
+  cannot provide (SmartTube, Flujo, etc.). SmartTube stable APKs:
+  [smarttubeapp.github.io](https://smarttubeapp.github.io/) (Downloader **28544**) /
+  `yuliskov/SmartTube` releases — pick `armeabi-v7a` or `arm64-v8a` to match
+  `getprop ro.product.cpu.abi`, then `adb install -r` (or `b64push.py` + `pm install -r`).
+- Agent playbook: [`.cursor/skills/android-tv-box-cleanup/`](.cursor/skills/android-tv-box-cleanup/).
 - Keep Assistant (`katniss`), Chromecast (`mediashell`) and OEM OTA unless the owner opts out.
 - Settings may not expose a leanback tile; the top **Configuración / Settings** pill is enough —
   do not rely on `com.android.tv.settings` in `dock_apps`.
+- Remotes: HDMI-CEC/Anynet often fails for Samsung speaker volume; don’t leave pairing/IR wizards
+  open (drains BT remotes). See `examples/mecool-leap-s1/README.md`.
 
 Undo:
 
