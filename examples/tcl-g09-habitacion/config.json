@@ -1,0 +1,43 @@
+{
+  "dock_apps": [
+    "com.android.mgandroid",
+    "com.google.android.youtube.tv",
+    "org.smarttube.stable",
+    "com.tcl.tv",
+    "com.goodtoolapps.zeus",
+    "com.kick.mobile"
+  ],
+  "hidden_apps": [
+    "com.tcl.suspension",
+    "com.tcl.dashboard",
+    "com.tcl.partnercustomizer"
+  ],
+  "live_tv_package": "com.tcl.tv",
+  "columns": 6,
+  "rows_below_dock": 0,
+  "fill_dock": false,
+  "app_labels": [
+    "com.tcl.tv=Juegos"
+  ],
+  "app_banners": [
+    "com.tcl.tv=banner_games"
+  ],
+  "launch_actions": [
+    "com.tcl.tv=input:com.tcl.tvinput/.TvPassThroughService/HW16"
+  ],
+  "app_keys": [
+    "4062:com.android.mgandroid",
+    "4099:com.android.mgandroid",
+    "4065:com.google.android.youtube.tv"
+  ],
+  "wallpaper": true,
+  "bing_wallpaper": true,
+  "wallpaper_rotation_minutes": 60,
+  "wallpaper_dim": 35,
+  "wallpaper_true_color": true,
+  "dock_opacity": 30,
+  "icon_only_buttons": true,
+  "icon_only_inputs": true,
+  "wifi_status_color": true,
+  "wifi_status_warnings": true
+}

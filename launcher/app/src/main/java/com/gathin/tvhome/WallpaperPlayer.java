@@ -137,6 +137,34 @@ final class WallpaperPlayer {
         active = false;
     }
 
+    /**
+     * Shows a single external picture (Bing): ensures the ImageView exists, decodes, and replaces
+     * whatever is on screen. Safe to call repeatedly as the file contents change under the same path.
+     */
+    void showExternal(File file) {
+        if (closed || file == null || !file.isFile()) return;
+        if (image.getParent() == null) {
+            root.addView(image, 0, new FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        }
+        active = true;
+        loading = true;
+        decoder.execute(() -> {
+            Bitmap bitmap = decode(file);
+            root.post(() -> {
+                loading = false;
+                if (closed || bitmap == null) {
+                    if (bitmap != null) bitmap.recycle();
+                    return;
+                }
+                show(bitmap);
+                displayed = file.getName() + ":" + file.lastModified();
+                preferences.edit().putString("image", displayed)
+                        .putLong("changed", System.currentTimeMillis()).apply();
+            });
+        });
+    }
+
     /** Drops the wallpaper texture when Home is hidden and Android asks the process to free memory. */
     void releaseForMemoryPressure() {
         if (current == null) return;

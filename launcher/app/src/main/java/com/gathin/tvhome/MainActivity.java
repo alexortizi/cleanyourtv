@@ -145,6 +145,8 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     private RecyclerView grid;
     private FrameLayout root;
     private WallpaperPlayer wallpaperPlayer;
+    private BingWallpaper bingWallpaper;
+    private TrendingShelfController trendingShelf;
     private GlassView glass;
     private View ambient;
     private TextView heroName;
@@ -513,6 +515,14 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         // the theme's background, so launch looks the same.
         getWindow().setBackgroundDrawable(null);
         wallpaperPlayer = new WallpaperPlayer(this, root, cfg);
+        if (BingWallpaper.enabledInTheme(this)) {
+            int mins = cfg.wallpaperRotationMinutes > 0 ? cfg.wallpaperRotationMinutes : 60;
+            bingWallpaper = new BingWallpaper(this, mins, wallpaperPlayer::showExternal);
+        }
+        View trendingRoot = findViewById(R.id.trendingShelf);
+        if (trendingRoot != null) {
+            trendingShelf = new TrendingShelfController(this, trendingRoot);
+        }
         sky = findViewById(R.id.sky);
         sky.setIntensity(cfg.skyIntensity);
         glass = findViewById(R.id.glass);
@@ -755,6 +765,10 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         grid.addOnScrollListener(new RecyclerView.OnScrollListener() {
             @Override
             public void onScrolled(@NonNull RecyclerView rv, int dx, int dy) {
+                if (trendingShelf != null) {
+                    int offset = rv.canScrollVertically(-1) ? rv.computeVerticalScrollOffset() : 0;
+                    trendingShelf.onGridScrollOffset(offset);
+                }
                 if (!glassShown) return;
                 glassTargetY -= dy;
                 glassScrollShift -= dy;
@@ -821,9 +835,17 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
 
         btnInputs = findViewById(R.id.btnInputs);
         View btnSettings = findViewById(R.id.btnSettings);
+        View btnWallpaper = findViewById(R.id.btnWallpaper);
         btnInputs.setOnClickListener(v -> showInputs());
         btnWifi.setOnClickListener(v -> openNetworkPill());
         btnVpn.setOnClickListener(v -> openVpnPill());
+        if (btnWallpaper != null) {
+            if (bingWallpaper != null) {
+                btnWallpaper.setOnClickListener(this::refreshBingWallpaper);
+            } else {
+                btnWallpaper.setVisibility(View.GONE);
+            }
+        }
         btnWifi.setOnLongClickListener(v -> {
             open(systemIntent(Settings.ACTION_WIFI_SETTINGS));
             return true;
@@ -920,9 +942,11 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         btnSettings.setOnKeyListener(pillKeys);
         btnReorder.setOnKeyListener(pillKeys);
         btnLibraryTop.setOnKeyListener(pillKeys);
+        if (btnWallpaper != null) btnWallpaper.setOnKeyListener(pillKeys);
         for (View button : topAppButtons) button.setOnKeyListener(pillKeys);
         if (advancedEffects) {
             List<View> pills = new ArrayList<>(Arrays.asList(btnInputs, btnWifi, btnVpn, btnReorder, btnLibraryTop, btnSettings));
+            if (btnWallpaper != null) pills.add(btnWallpaper);
             pills.addAll(topAppButtons);
             for (View button : pills) {
                 button.setOnFocusChangeListener((view, focused) -> view.animate()
@@ -1140,6 +1164,8 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         if (gameDay != null) gameDay.start();
         sky.update();
         wallpaperPlayer.start();
+        if (bingWallpaper != null) bingWallpaper.start();
+        if (trendingShelf != null) trendingShelf.start();
         handler.postDelayed(minuteTick, MINUTE_MS);
         if (festive && lamp != null) {
             lamp.start();
@@ -1149,6 +1175,20 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
                 handler.postDelayed(this::playPetalShower, 450);
             }
         }
+    }
+
+    /** Top-bar button: download a random Bing picture and swap the wallpaper. */
+    private void refreshBingWallpaper(View button) {
+        if (bingWallpaper == null || button.getTag() == Boolean.TRUE) return;
+        button.setTag(Boolean.TRUE);
+        button.setAlpha(0.45f);
+        bingWallpaper.forceRefresh((file, ok) -> {
+            button.setTag(null);
+            button.setAlpha(1f);
+            android.widget.Toast.makeText(this,
+                    ok ? R.string.wallpaper_updated : R.string.wallpaper_update_failed,
+                    android.widget.Toast.LENGTH_SHORT).show();
+        });
     }
 
     /** Launcher settings' change count (Config.SETTINGS_REVISION_KEY); onResume rebuilds Home when it moved. */
@@ -1314,6 +1354,8 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         root.removeCallbacks(showIdleClock);
         endReorder();   // Home or another app while reordering keeps the order so far
         wallpaperPlayer.stop();
+        if (bingWallpaper != null) bingWallpaper.stop();
+        if (trendingShelf != null) trendingShelf.stop();
         stopAmbientAnimation();
         hero.animate().cancel();
         ambient.animate().cancel();
@@ -1393,6 +1435,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         if (gameDay != null) gameDay.shutdown();
         unregisterReceiver(packageReceiver);
         if (openOnStartOnWake) unregisterReceiver(wakeReceiver);
+        if (bingWallpaper != null) bingWallpaper.stop();
         wallpaperPlayer.close();
         ConnectivityManager cm = getApplicationContext().getSystemService(ConnectivityManager.class);   // as registered
         TvInputManager tim = (TvInputManager) getSystemService(TV_INPUT_SERVICE);
@@ -1777,6 +1820,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     @Override
     @SuppressWarnings("deprecation")
     public void onBackPressed() {
+        if (trendingShelf != null && trendingShelf.onBackPressed()) return;
         // Home screen: Back goes nowhere, unless back_opens_clock is on.
         if (backOpensClock) startActivity(new Intent(this, ClockActivity.class));
     }

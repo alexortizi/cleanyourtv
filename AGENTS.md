@@ -5,6 +5,11 @@ others) working in this repository. People should start with [README.md](README.
 [CONTRIBUTING.md](CONTRIBUTING.md); this file repeats their rules in the form an agent needs, and links
 to them for the detail.
 
+**This checkout may be the alexortizi fork.** If [`FORK.md`](FORK.md) is present, also read
+[`skills/configure-alex-tv/SKILL.md`](skills/configure-alex-tv/SKILL.md) before cleaning or theming a
+family TV (Bing wallpaper, trending slide, Habitación / LEAP-S1 docks). Upstream safety in
+[`PROMPT.md`](PROMPT.md) is unchanged.
+
 ## First: which job are you doing?
 
 | You were asked to | Do this |

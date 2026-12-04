@@ -1,0 +1,19 @@
+# Strong LEAP-S1 (SkyworthDigital LAS), Google TV 14, build UKG3.240613.001.C1.4.1_20261106
+# Apply:   TV_HOST=<tv ip> tools/disable.sh examples/strong-leap-s1/debloat.txt
+# Undo:    TV_HOST=<tv ip> tools/restore.sh examples/strong-leap-s1/debloat.txt com.google.android.tvlauncher
+# Stock launcher: com.google.android.tvlauncher (HOME). setupwraith may own Wi-Fi — leave enabled until
+# the network is forgotten and re-joined (cname must not be setupwraith). See skills/configure-alex-tv.
+
+# Privacy Sandbox / ads
+com.android.adservices.api
+com.android.ondevicepersonalization.services
+com.android.federatedcompute.services
+
+# Vendor test
+com.sdt.producttest
+
+# Google extras (YouTube / Netflix / Assistant / Cast kept)
+com.google.android.play.games
+
+# Stock Home — after CleanYourTV is confirmed Home
+com.google.android.tvlauncher

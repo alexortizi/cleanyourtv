@@ -351,6 +351,13 @@
                     android:nextFocusDown="@+id/grid" />
 
                 <TextView
+                    android:id="@+id/btnWallpaper"
+                    style="@style/TopButtonIcon"
+                    android:contentDescription="@string/refresh_wallpaper"
+                    android:drawableStart="@drawable/ic_wallpaper_refresh"
+                    android:nextFocusDown="@+id/grid" />
+
+                <TextView
                     android:id="@+id/btnVpn"
                     style="@style/TopButton"
                     android:visibility="gone"
@@ -404,6 +411,9 @@
                 android:descendantFocusability="afterDescendants" />
         </FrameLayout>
     </LinearLayout>
+
+    <!-- Trending slide: right side overlay so it does not collide with the dock app name. -->
+    <include layout="@layout/trending_shelf" />
 
     <!-- The single floating glass highlight that springs between tiles. -->
     <com.gathin.tvhome.GlassView
